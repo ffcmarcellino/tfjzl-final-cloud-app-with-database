@@ -118,7 +118,16 @@ class Choice(models.Model):
     content = models.CharField(max_length=200)
     is_correct = models.BooleanField(default=False)
 
+    def __str__(self):
+        return "Choice: " + self.content + (" (correct)" if self.is_correct else "")
+
 # Submission model
 class Submission(models.Model):
    enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
    choices = models.ManyToManyField(Choice)
+   
+   def __str__(self):
+        out = ""
+        for choice in self.choices:
+            out += (str(choice) + "\n")
+        return out
