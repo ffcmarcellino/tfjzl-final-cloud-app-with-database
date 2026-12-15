@@ -128,6 +128,6 @@ class Submission(models.Model):
    
    def __str__(self):
         out = ""
-        for choice in self.choices:
+        for choice in self.choices.all():
             out += (str(choice) + "\n")
         return out
